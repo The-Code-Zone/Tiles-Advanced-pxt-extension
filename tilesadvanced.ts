@@ -464,15 +464,17 @@ namespace tilesAdvanced {
 
 namespace sprites {
     /**
-     * Destroy the sprite once it has completely left the tilemap
-     * @param sprite the sprite to destroy
+     * Turn on or off destroying the sprite once it has completely left the tilemap
+     * @param sprite the sprite to watch
+     * @param on whether the sprite is destroyed when it leaves the tilemap
      */
     //% blockId=destroyOnTilemapExit
-    //% block="set $sprite=variables_get(mySprite) destroy on tilemap exit $bool"
-    //% bool.shadow="toggleOnOff"
+    //% block="set $sprite=variables_get(mySprite) destroy on tilemap exit $on"
+    //% on.shadow=toggleOnOff
+    //% on.defl=true
     //% group="Effects"
     //% weight=9
-    export function destroyOnTilemapExit(sprite: Sprite, bool: Boolean) {
+    export function destroyOnTilemapExit(sprite: Sprite, on: boolean) {
         const data = game.currentScene().data;
 
         // one update loop per scene, shared by every watched sprite
@@ -483,23 +485,32 @@ namespace sprites {
             });
         }
 
-        data.tilemapExitSprites.push(sprite);
+        const watched: Sprite[] = data.tilemapExitSprites;
+        const isWatched = watched.indexOf(sprite) >= 0;
+
+        if (on && !isWatched) {
+            watched.push(sprite);
+        } else if (!on && isWatched) {
+            watched.removeElement(sprite);
+        }
     }
 
     function destroyExitedSprites(watched: Sprite[]) {
         const tileMap = game.currentScene().tileMap;
         if (!tileMap) return;
 
-        // backwards, so removing an entry doesn't skip the next one
-        for (let i = watched.length - 1; i >= 0; i--) {
-            const sprite = watched[i];
+        // loop over a copy, because entries are removed along the way
+        for (const sprite of watched.slice()) {
+            // an earlier "on destroyed" handler may have turned this one off
+            if (watched.indexOf(sprite) < 0) continue;
+
             if (sprite.flags & Flag.Destroyed) {
-                watched.removeAt(i);
+                watched.removeElement(sprite);
             } else if (sprite.right <= 0
                 || sprite.bottom <= 0
                 || sprite.left >= tileMap.areaWidth()
                 || sprite.top >= tileMap.areaHeight()) {
-                watched.removeAt(i);
+                watched.removeElement(sprite);
                 sprite.destroy();
             }
         }
