@@ -1,4 +1,4 @@
-// meta={"simUrl":"/editors/makecode/simulator.html","cdnUrl":"/editors/makecode/","version":"1.3.1","target":"arcade","targetVersion":"4.1.25","repo":"tomhausen/the-code-zone-tiles-advanced"}
+// meta={"simUrl":"/editors/makecode/simulator.html","cdnUrl":"/editors/makecode/","version":"1.3.2","target":"arcade","targetVersion":"4.1.25","repo":"tomhausen/the-code-zone-tiles-advanced"}
 // total=1700009 new=2.45% cached=67.86% other=29.69%
 (function (ectx) {
 'use strict';
@@ -466,7 +466,7 @@ const pxsim_pxtrt = pxsim.pxtrt;
 const pxsim_numops = pxsim.numops;
 
 
-function _main___P56977(s) {
+function _main___P58191(s) {
 let r0 = s.r0, step = s.pc;
 s.pc = -1;
 
@@ -879,13 +879,13 @@ switch (step) {
     return leave(s, r0)
   default: oops()
 } } }
-_main___P56977.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"pxt_modules/a-star/main.ts","functionName":"<main>","argumentNames":[]}
-_main___P56977.continuations = [  ]
+_main___P58191.info = {"start":0,"length":0,"line":0,"column":0,"endLine":0,"endColumn":0,"fileName":"pxt_modules/a-star/main.ts","functionName":"<main>","argumentNames":[]}
+_main___P58191.continuations = [  ]
 
-function _main___P56977_mk(s) {
+function _main___P58191_mk(s) {
     checkStack(s.depth);
     return {
-        parent: s, fn: _main___P56977, depth: s.depth + 1,
+        parent: s, fn: _main___P58191, depth: s.depth + 1,
         pc: 0, retval: undefined, r0: undefined, overwrittenPC: false, lambdaArgs: null,
   tmp_0: undefined,
   tmp_1: undefined,
@@ -43191,5 +43191,5 @@ const sprites_BaseSpriteSayRenderer__C37015_VT = mkVTable({
 
 const breakpoints = setupDebugger(1, ["MovingPlatform___39265","MovingPlatformHitbox___39266"])
 
-return _main___P56977
+return _main___P58191
 })
