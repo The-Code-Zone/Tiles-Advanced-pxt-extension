@@ -460,3 +460,48 @@ namespace tilesAdvanced {
     
 
 }
+
+
+namespace sprites {
+    /**
+     * Destroy the sprite once it has completely left the tilemap
+     * @param sprite the sprite to destroy
+     */
+    //% blockId=destroyOnTilemapExit
+    //% block="set $sprite=variables_get(mySprite) destroy on tilemap exit $bool"
+    //% bool.shadow="toggleOnOff"
+    //% group="Effects"
+    //% weight=9
+    export function destroyOnTilemapExit(sprite: Sprite, bool: Boolean) {
+        const data = game.currentScene().data;
+
+        // one update loop per scene, shared by every watched sprite
+        if (!data.tilemapExitSprites) {
+            data.tilemapExitSprites = [];
+            game.onUpdate(function () {
+                destroyExitedSprites(data.tilemapExitSprites);
+            });
+        }
+
+        data.tilemapExitSprites.push(sprite);
+    }
+
+    function destroyExitedSprites(watched: Sprite[]) {
+        const tileMap = game.currentScene().tileMap;
+        if (!tileMap) return;
+
+        // backwards, so removing an entry doesn't skip the next one
+        for (let i = watched.length - 1; i >= 0; i--) {
+            const sprite = watched[i];
+            if (sprite.flags & Flag.Destroyed) {
+                watched.removeAt(i);
+            } else if (sprite.right <= 0
+                || sprite.bottom <= 0
+                || sprite.left >= tileMap.areaWidth()
+                || sprite.top >= tileMap.areaHeight()) {
+                watched.removeAt(i);
+                sprite.destroy();
+            }
+        }
+    }
+}
